@@ -1,0 +1,126 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuv HUB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <link rel="stylesheet" href="/static/css/home.css" />
+</head>
+<body>
+    <div class="background-container">
+        <img src="{% static 'images/login.jpeg' %}" class="background-image" alt="Background">
+        <div class="background-overlay"></div>
+    </div>
+
+    <header>
+        <h1>Nuv HUB</h1>
+    </header>
+
+    <nav>
+        <a href="#home">HOME</a>&nbsp;&nbsp;&nbsp;
+        <a href="#events">EVENTS</a>&nbsp;&nbsp;&nbsp;
+        <a href="{% url 'manage_registrations' %}">MANAGE</a>&nbsp;&nbsp;&nbsp;
+        <a href="#about">ABOUT</a>&nbsp;&nbsp;&nbsp;
+        <a href="{% url 'profile' %}">PROFILE</a>&nbsp;&nbsp;&nbsp;
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">LOGOUT</button>
+        </form>
+    </nav>
+
+    <main>
+        <!-- Cover Image Section -->
+      
+
+        <!-- Events Section -->
+        <section id="events">
+          <!-- Sports Events -->
+            {% if sports_events %}
+                <h2 class="textpos">Sports Events</h2>
+                <div class="outer">
+                    {% for event in sports_events %}
+                        <div class="inner">
+                            <h3>{{ event.name }}</h3>
+                            <a href="{% url 'register_event' event.id %}">
+                                <img src="{{ event.image.url }}" width="230px" height="300px" alt="{{ event.name }}" />
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+                <!-- <hr class="textpos" /> -->
+            {% endif %}
+
+            <!-- Cultural Events -->
+            {% if cultural_events %}
+                <h2 class="textpos">Cultural Events</h2>
+                <div class="outer">
+                    {% for event in cultural_events %}
+                        <div class="inner">
+                            <h3>{{ event.name }}</h3>
+                            <a href="{% url 'register_event' event.id %}">
+                                <img src="{{ event.image.url }}" width="230px" height="300px" alt="{{ event.name }}" />
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+                <!-- <hr class="textpos" /> -->
+            {% endif %}
+
+            <!-- Gaming Events -->
+            {% if gaming_events %}
+                <h2 class="textpos">Gaming Events</h2>
+                <div class="outer">
+                    {% for event in gaming_events %}
+                        <div class="inner">
+                            <h3>{{ event.name }}</h3>
+                            <a href="{% url 'register_event' event.id %}">
+                                <img src="{{ event.image.url }}" width="230px" height="300px" alt="{{ event.name }}" />
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+           
+
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <h3 class="textpos">About Us</h3>
+            <p class="textpos">
+                <b>
+                    We are a small group of three college students passionate about enhancing the
+                     event management experience on campus. Our project, the College Event Management
+                      System, aims to simplify the way event creators and participants interact with 
+                      each other. With our platform, users can easily explore upcoming events, register,
+                       and connect with event organizers.
+                          Our mission is to make college events more accessible and organized,
+                     ensuring that students and event creators can communicate effectively. 
+                     Whether you’re looking to join an event or organize one, our system provides 
+                     an intuitive interface to manage, participate, and stay updated on campus 
+                     happenings.
+                    By creating this system, we aim to foster a more connected and engaged 
+                    college community, making it easier for everyone to get involved and make the 
+                    most of their college experience."
+                </b>
+            </p>
+            <p class="textpos">
+                <b>Manage and participate in college events seamlessly...</b>
+            </p>
+            <hr class="textpos" />
+        </section>
+    </main>
+        <!-- Footer Section -->
+        <footer>
+            <br /><br />
+            
+            <a href="#">&copy; 2025 | College Event Management System</a>
+        </footer>
+    
+</body>
+</html>

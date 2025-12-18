@@ -1,0 +1,60 @@
+.events-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f5f9fc;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.events-container h1, h2, h3 {
+    color: #2b2d42;
+    font-family: "Fascinate Inline", sans-serif;
+    margin-bottom: 20px;
+}
+
+.events-container p {
+    color: #8d99ae;
+    line-height: 1.6;
+}
+
+.outer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.inner {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 260px;
+}
+
+.inner h4 {
+    color: #2b2d42;
+    margin: 10px 0;
+}
+
+.inner img {
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+.inner a {
+    display: inline-block;
+    padding: 8px 20px;
+    background-color: #2b2d42;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.inner a:hover {
+    background-color: #8d99ae;
+} 

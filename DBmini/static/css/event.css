@@ -1,0 +1,82 @@
+body {
+    font-family: 'Varela Round', sans-serif;
+    background-color: #f7fafd;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    text-align: center;
+    padding: 40px;
+    background-color: #0D1B2A;
+    color: white;
+  }
+
+nav {
+    background-color: #1b263b;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 20px;
+}
+
+h2 {
+    color: #1b263b;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 10px;
+}
+
+.outer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.inner {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 240px;
+    transition: transform 0.2s ease;
+}
+
+.inner:hover {
+    transform: scale(1.05);
+}
+
+.inner img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.inner h3 {
+    margin: 10px 0;
+    font-size: 1.2em;
+    color: #14213d;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #e9ecef;
+    font-size: 0.9em;
+}
